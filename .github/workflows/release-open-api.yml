@@ -16,18 +16,22 @@ jobs:
       CODE_ARTIFACT_URL: ${{ secrets.CODE_ARTIFACT_URL }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
       - name: Set up JDK
-        uses: actions/setup-java@v5
+        id: set_up_jdk
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
         with:
-          java-version: "21"
+          java-version: "25"
           distribution: temurin
           cache: gradle
       - name: Build
+        id: build
         run: ./gradlew build
       - name: Publish package
+        id: publish_package
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :open-api:publishAllPublicationsToGithubPackagesRepository
@@ -41,19 +45,23 @@ jobs:
       CODE_ARTIFACT_URL: ${{ secrets.CODE_ARTIFACT_URL }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
       - name: Set up JDK
-        uses: actions/setup-java@v5
+        id: set_up_jdk
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
         with:
-          java-version: "21"
+          java-version: "25"
           distribution: temurin
           cache: gradle
       - name: Build
+        id: build
         run: ./gradlew build
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v5
+        id: configure_aws_credentials
+        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
         with:
           role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ secrets.CODE_ARTIFACT_WRITE_ROLE }}
           aws-region: us-east-1
@@ -64,6 +72,7 @@ jobs:
           echo "::add-mask::$the_secret"
           echo "token=$the_secret" >> "$GITHUB_OUTPUT"
       - name: Publish package
+        id: publish_package
         env:
           CODEARTIFACT_AUTH_TOKEN: ${{ steps.code-artifact-token.outputs.token }}
         run: ./gradlew :open-api:publishAllPublicationsToCodeArtifactRepository
