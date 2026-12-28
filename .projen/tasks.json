@@ -1,46 +1,16 @@
 {
+  "manifestVersion": 3,
   "tasks": {
-    "build": {
-      "name": "build",
-      "description": "Full release build",
-      "steps": [
-        {
-          "spawn": "default"
-        },
-        {
-          "spawn": "pre-compile"
-        },
-        {
-          "spawn": "compile"
-        },
-        {
-          "spawn": "post-compile"
-        },
-        {
-          "spawn": "test"
-        },
-        {
-          "spawn": "package"
-        }
-      ]
-    },
     "compile": {
       "name": "compile",
       "description": "Only compile"
     },
     "default": {
       "name": "default",
-      "description": "Synthesize project files"
-    },
-    "eject": {
-      "name": "eject",
-      "description": "Remove projen from the project",
-      "env": {
-        "PROJEN_EJECTING": "true"
-      },
+      "description": "Synthesize project files",
       "steps": [
         {
-          "spawn": "default"
+          "exec": "node .projenrc.js"
         }
       ]
     },

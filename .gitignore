@@ -10,8 +10,16 @@ node_modules/
 .DS_Store
 .gradle
 build
+!/.devcontainer/devcontainer.json
+!/.devcontainer/devcontainer-lock.json
+!/pnpm-workspace.yaml
 !/.github/workflows/pull-request-lint.yml
-!/.github/workflows/build.yml
 !/.github/workflows/upgrade-nodejs-dependencies.yml
 !/.github/workflows/projen-synth.yml
+!/.github/workflows/datadog-software-composition-analysis.yml
+!/.github/workflows/datadog-static-analysis.yml
+!/static-analysis.datadog.yaml
+!/.github/workflows/datadog-secret-scanning.yml
+!/.github/workflows/datadog-infra-as-code-security.yml
+!/.github/workflows/build.yml
 !/.github/workflows/release-open-api.yml
